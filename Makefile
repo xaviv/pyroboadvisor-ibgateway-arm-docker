@@ -1,5 +1,7 @@
 IMAGE_NAME=ghcr.io/xaviv/pyroboadvisor-arm-docker
 
+.PHONY: run clean build debug docker-login docker-push ibgateway-tgz
+
 run: build
 	docker run --platform linux/arm64 -it -p 6800:6800 $(IMAGE_NAME):latest
 

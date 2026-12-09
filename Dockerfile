@@ -65,9 +65,10 @@ jdk.xml.dom,\
 jdk.zipfs"
 
 RUN apt-get update && \
-    DEBIAN_FRONTEND=noninteractive apt-get install -y curl ca-certificates && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y curl ca-certificates binutils && \
     rm -rf /var/lib/apt/lists/*
 
+# binutils: jlink --strip-debug uses objcopy to strip native debug symbols
 RUN curl -sSOL "$JDK_URL" && \
     mkdir -p /opt/jdk && \
     tar -xzf "$JDK_VERSION" --strip-components=1 -C /opt/jdk && \
