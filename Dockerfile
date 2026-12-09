@@ -163,7 +163,7 @@ RUN curl -sSOL "$IBC_URL" && \
     rm "IBCLinux-${IBC_VERSION}.zip"
 
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    pip install --no-cache-dir typing_extensions pip-tools
+    pip install --no-cache-dir typing_extensions
 
 # Set up Pyroboadvisor
 RUN curl -sSOL "$PYROBOADVISOR_URL" && \
@@ -179,8 +179,7 @@ RUN pip install --upgrade "pip<24" "setuptools<70.0.0" "wheel<1.0"
 
 RUN pip install --no-cache-dir multitasking
 
-RUN pip-compile --verbose --no-upgrade /home/pyroboadvisor/pyroboadvisor-selfhosting/requirements.txt --output-file /tmp/compiled.txt && \
-    pip install --no-cache-dir -r /home/pyroboadvisor/pyroboadvisor-selfhosting/requirements.txt && \
+RUN pip install --no-cache-dir -r /home/pyroboadvisor/pyroboadvisor-selfhosting/requirements.txt && \
     pip install --no-cache-dir -r /home/pyroboadvisor/pyroboadvisor-selfhosting/driver/requirements.txt && \
     pip install --no-cache-dir -r /home/pyroboadvisor/pyroboadvisor-selfhosting/vault/requirements.txt
 
