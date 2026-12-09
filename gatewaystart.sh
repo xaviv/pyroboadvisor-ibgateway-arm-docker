@@ -18,7 +18,7 @@
 #=============================================================================+
 
 
-TWS_MAJOR_VRSN=1039
+TWS_MAJOR_VRSN=1050
 IBC_INI=/opt/config.ini
 TRADING_MODE=
 TWOFA_TIMEOUT_ACTION=restart

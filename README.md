@@ -18,7 +18,9 @@ Contenerizar pyroboadvisor (https://pyroboadvisor.com) y sus dependencias, inclu
 
 ## Notas de implementación
 
-- La versión latest de IBgateway está actualizada a java 17, pero requiere de javafx. Puede encontrarse una distribución de JDK 17 LTS en https://bell-sw.com/pages/downloads/#jdk-17-lts. Es necesario usar la versión full JDK
+- IBgateway 10.50 (desde la 10.48) requiere java 25 y javafx. En ARM no sirve el JRE x64 que incluye el instalador de IBKR, así que se usa la distribución JDK 25 LTS de BellSoft (https://bell-sw.com/pages/downloads/#jdk-25-lts), misma versión (25.0.5.0.3) que el JRE Zulu que incluye IBKR. Es necesario partir del full JDK (incluye javafx, que necesita GTK3): el JRE de BellSoft no incluye todos los módulos que usa IBgateway. En el Dockerfile se usa jlink para crear un runtime con exactamente los módulos del JRE de IBKR (~280 MB en lugar de ~675 MB)
+- Se necesita IBC 3.24.2 o superior para IBgateway 10.48 en adelante
+- El `ibgateway.tgz` (carpeta `Jts/ibgateway/<versión>` sin JRE) se genera con `make ibgateway-tgz` ([crea_ibgateway_tgz.sh](crea_ibgateway_tgz.sh)) y se publica como release de este repositorio (ej. v1050)
 - Utilizo novnc para tener acceso al escritorio x11 desde web
 - Utilizo IBC para automatizar el arranque
 - Como base de docker uso ubuntu en arm64. Se instala IBgateway y JDK dentro del mismo contenedor
@@ -28,10 +30,21 @@ Contenerizar pyroboadvisor (https://pyroboadvisor.com) y sus dependencias, inclu
 - Activado reinicio automático del ibgateway en caso de saltar el timeout de autenticación
 - Incorporada [integración con bitwarden client](https://github.com/daradija/pyroboadvisor/blob/selfhosting/vault/readme.md)
 
+## Historial de cambios
+
+### Diciembre 2026: IB Gateway 10.50
+- **IB Gateway**: actualizado de 10.39 a 10.50 (10.50.1j, canal stable)
+- **Java**: IBKR ha pasado IB Gateway de Java 17 a Java 25 (desde la 10.48). Se usa el JDK full de BellSoft 25.0.5.0.3 para aarch64, la misma versión que el JRE Zulu x64 que incluye el instalador de IBKR
+- **Runtime reducido con jlink**: el JRE de BellSoft no sirve porque le faltan módulos que incluye el JRE de IBKR (jdk.attach, jdk.internal.jvmstat, entre otros). En su lugar, el Dockerfile crea con jlink un runtime con exactamente los 57 módulos del JRE de IBKR, incluido javafx: ~280 MB en lugar de los ~675 MB del JDK completo
+- **IBC**: actualizado de 3.23.0 a 3.24.2, necesario para IB Gateway 10.48 o superior
+- **GTK3**: se añade libgtk-3-0, que necesita el javafx de Java 25
+- **Nuevo script [crea_ibgateway_tgz.sh](crea_ibgateway_tgz.sh)** (`make ibgateway-tgz`): genera el `ibgateway.tgz` a partir del instalador oficial x64 de IBKR. Comprueba que el canal ofrece la versión esperada y elimina el JRE x64. El fichero se publica como release v1050 de este repositorio
+- Al actualizar a una nueva versión de IB Gateway, revisar `JAVA_VERSION` y `MODULES` en el fichero `release` del JRE incluido en el instalador de IBKR, y ajustar la versión del JDK y la lista de módulos del Dockerfile
+
 ## Referencias útiles
 
 - Docker existente para IBKR: https://github.com/extrange/ibkr-docker
-- Componente IBC: https://github.com/IbcAlpha/IBC/blob/3.23.0/resources/userguide.pdf
+- Componente IBC: https://github.com/IbcAlpha/IBC/blob/3.24.2/resources/userguide.pdf
 - IB gateway info: https://www.interactivebrokers.com/lib/cstools/faq/#/content/41571362 (links broken)
 - IB gateway download: https://www.interactivebrokers.com/en/trading/ibgateway-stable.php
 - Puertos a usar: https://www.interactivebrokers.com/en/?f=%2Fen%2Fgeneral%2Ftws-notes-954.php

@@ -18,3 +18,6 @@ docker-login:
 
 docker-push: build
 	docker push $(IMAGE_NAME):latest
+
+ibgateway-tgz:
+	./crea_ibgateway_tgz.sh 10.50.1j stable
