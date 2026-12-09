@@ -38,7 +38,7 @@ Contenerizar pyroboadvisor (https://pyroboadvisor.com) y sus dependencias, inclu
 - **Runtime reducido con jlink**: el JRE de BellSoft no sirve porque le faltan módulos que incluye el JRE de IBKR (jdk.attach, jdk.internal.jvmstat, entre otros). En su lugar, el Dockerfile crea con jlink un runtime con exactamente los 57 módulos del JRE de IBKR, incluido javafx: ~280 MB en lugar de los ~675 MB del JDK completo
 - **IBC**: actualizado de 3.23.0 a 3.24.2, necesario para IB Gateway 10.48 o superior
 - **GTK3**: se añade libgtk-3-0, que necesita el javafx de Java 25
-- **Nuevo script [crea_ibgateway_tgz.sh](crea_ibgateway_tgz.sh)** (`make ibgateway-tgz`): genera el `ibgateway.tgz` a partir del instalador oficial x64 de IBKR. Comprueba que el canal ofrece la versión esperada y elimina el JRE x64. El fichero se publica como release v1050 de este repositorio
+- **Nuevo script [crea_ibgateway_tgz.sh](crea_ibgateway_tgz.sh)** (`make ibgateway-tgz`): genera el `ibgateway.tgz` a partir del instalador oficial de IBKR. Comprueba que el canal ofrece la versión esperada y ejecuta el instalador con el JDK de BellSoft de la arquitectura de la máquina en lugar de su JRE x64, por lo que funciona tanto en x86 como en ARM (ej. la propia orangepi) sin emulación. El fichero se publica como release v1050 de este repositorio
 - Al actualizar a una nueva versión de IB Gateway, revisar `JAVA_VERSION` y `MODULES` en el fichero `release` del JRE incluido en el instalador de IBKR, y ajustar la versión del JDK y la lista de módulos del Dockerfile
 
 ## Referencias útiles
